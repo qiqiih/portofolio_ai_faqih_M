@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Muhammad Faqih - The Digital Drifter</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Special+Elite&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --cardboard: #b08d57;
+            --dirt: #3d2b1f;
+            --tape: #e3d5a2;
+        }
+        body {
+            font-family: 'Special+Elite', cursive;
+            background-color: #1a1a1a;
+            background-image: 
+                radial-gradient(#333 10%, transparent 10%),
+                url('https://www.transparenttextures.com/patterns/asfalt-light.png');
+            background-size: 20px 20px, auto;
+            color: #ddd;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Vignette Sampah Animation */
+        @keyframes floatTrash {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            50% { transform: translate(10px, -15px) rotate(5deg); }
+            100% { transform: translate(0, 0) rotate(0deg); }
+        }
+
+        .marker-font {
+            font-family: 'Permanent Marker', cursive;
+        }
+        .cardboard-box {
+            background-color: var(--cardboard);
+            background-image: url('https://www.transparenttextures.com/patterns/cardboard-flat.png');
+            border: 2px solid #8d6e3f;
+            box-shadow: 10px 10px 0px #000;
+            color: #3d2b1f;
+            position: relative;
+            z-index: 10;
+        }
+        .tape-effect {
+            background: var(--tape);
+            opacity: 0.8;
+            padding: 2px 15px;
+            transform: rotate(-2deg);
+            box-shadow: 2px 2px 5px rgba(0,0,0,0.2);
+            display: inline-block;
+            color: #555;
+            font-weight: bold;
+            font-size: 0.7rem;
+            border-left: 3px solid rgba(0,0,0,0.1);
+            border-right: 3px solid rgba(0,0,0,0.1);
+        }
+        .trash-vignette {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 50;
+            overflow: hidden;
+        }
+        .trash-item {
+            position: absolute;
+            opacity: 0.7;
+            animation: floatTrash 6s ease-in-out infinite;
+        }
+        .stain {
+            width: 150px;
+            height: 150px;
+            background: rgba(61, 43, 31, 0.4);
+            filter: blur(30px);
+            border-radius: 50%;
+            position: absolute;
+        }
+        .chalk-text {
+            color: #fff;
+            text-shadow: 1px 1px 2px #000, 0 0 5px rgba(255,255,255,0.4);
+            transform: rotate(-1deg);
+        }
+        #chat-history::-webkit-scrollbar {
+            width: 8px;
+        }
+        #chat-history::-webkit-scrollbar-thumb {
+            background: var(--dirt);
+        }
+        .crumpled {
+            filter: contrast(1.2) brightness(0.9);
+            clip-path: polygon(0% 2%, 98% 0%, 100% 95%, 2% 100%, 0% 50%);
+        }
+        .contact-link:hover {
+            text-decoration: underline;
+            color: #000;
+        }
+        /* Style untuk foto Wanted agar terlihat usang */
+        .wanted-photo {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            filter: grayscale(1) sepia(0.5) contrast(1.2);
+            border: 2px solid #3d2b1f;
+        }
+    </style>
+</head>
+<body class="p-4 md:p-8">
+
+    <!-- Efek Vignette Sampah -->
+    <div class="trash-vignette">
+        <div class="trash-item text-5xl" style="top: 2%; left: 2%; animation-delay: 0s;">🗞️</div>
+        <div class="trash-item text-4xl" style="top: 5%; right: 5%; animation-delay: 1s;">🥤</div>
+        <div class="trash-item text-6xl" style="bottom: 5%; left: 3%; animation-delay: 2s;">📦</div>
+        <div class="trash-item text-5xl" style="bottom: 8%; right: 4%; animation-delay: 1.5s;">🍌</div>
+        <div class="trash-item text-3xl" style="top: 40%; left: -1%; animation-delay: 3s; opacity: 0.4;">🍃</div>
+        <div class="trash-item text-4xl" style="top: 60%; right: -2%; animation-delay: 2.5s; opacity: 0.4;">🚬</div>
+        <div class="trash-item text-2xl" style="bottom: 40%; right: 10%; animation-delay: 4s;">🦴</div>
+        <div class="trash-item text-5xl" style="top: 15%; left: 15%; opacity: 0.2;">💨</div>
+    </div>
+
+    <!-- Header / Navbar -->
+    <header class="max-w-4xl mx-auto mb-16 relative z-20">
+        <div class="tape-effect absolute -top-4 left-10 z-10">PROPERTY OF CYBER MEDIA</div>
+        <div class="cardboard-box p-6 rotate-1">
+            <h1 class="marker-font text-4xl md:text-6xl text-center uppercase">FAQIH: Gelandangan Digital</h1>
+            <p class="text-center mt-2 italic">"Gak punya rumah di real life, tapi punya banyak rumah di server Cloud."</p>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-12 mb-20 relative z-20">
+        
+        <!-- Section: Bio & Wanted -->
+        <div class="md:col-span-1 space-y-8">
+            <div class="cardboard-box p-4 crumpled -rotate-2">
+                <div class="border-4 border-[#3d2b1f] p-4 text-center">
+                    <!-- GANTI URL DI SINI: Masukkan link foto kamu di src -->
+                    <img src="/GEMINI/img/foto-saya.jpg" alt="Foto Faqih" class="wanted-photo mb-4 shadow-inner" onerror="this.src='https://www.transparenttextures.com/patterns/carbon-fibre.png';">
+                    
+                    <h2 class="marker-font text-2xl uppercase">M. FAQIH M.</h2>
+                    <p class="text-xs mt-2 italic font-bold">REWARD: 1 Dus Indomie & Kabel LAN 100M</p>
+                </div>
+            </div>
+
+            <div class="chalk-text p-4 border-2 border-dashed border-white/30">
+                <h3 class="marker-font text-xl mb-2 underline">STATUS TERAKHIR:</h3>
+                <ul class="list-disc list-inside space-y-1 text-sm">
+                    <li>Cabut dari SMK Cyber Media</li>
+                    <li>Sering terlihat di ruang server</li>
+                    <li>Keahlian: Makan Indomie & Crimping</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Section: Skills (Tong Sampah) -->
+        <div class="md:col-span-2 space-y-12">
+            <div class="relative">
+                <div class="stain top-0 left-0"></div>
+                <h2 class="marker-font text-4xl text-white mb-6 chalk-text">BARANG RONGSOKAN (SKILLS)</h2>
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="cardboard-box p-4 transform rotate-1">
+                        <span class="tape-effect absolute -top-2 right-2">CISCO</span>
+                        <p class="text-sm">Bisa bikin rute jalanan data biar gak nyasar ke selokan.</p>
+                    </div>
+                    <div class="cardboard-box p-4 transform -rotate-1">
+                        <span class="tape-effect absolute -top-2 right-2">MIKROTIK</span>
+                        <p class="text-sm">Setting bandwidth biar gak berebutan kayak jatah bansos.</p>
+                    </div>
+                    <div class="cardboard-box p-4 transform rotate-2">
+                        <span class="tape-effect absolute -top-2 right-2">DEBIAN</span>
+                        <p class="text-sm">Server linux udah kayak kasur sendiri, nyaman banget.</p>
+                    </div>
+                    <div class="cardboard-box p-4 transform -rotate-2">
+                        <span class="tape-effect absolute -top-2 right-2">CRIMPING</span>
+                        <p class="text-sm">Tangan udah kapalan gara-gara kebanyakan bikin kabel LAN.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- AI Idea Generator -->
+            <div class="bg-black/40 p-6 border-2 border-[#b08d57] relative">
+                <div class="flex justify-between items-start mb-4">
+                    <h3 class="marker-font text-2xl text-[#b08d57]">PULUNG IDE BLOG ✨</h3>
+                    <button id="btn-generate-idea" class="bg-[#b08d57] hover:bg-[#8d6e3f] text-black px-4 py-2 font-bold text-xs uppercase shadow-[4px_4px_0px_#fff]">Aduk Sampah</button>
+                </div>
+                <div id="ai-suggestion-box" class="hidden p-4 bg-[#b08d57]/10 border border-[#b08d57] italic text-sm">
+                    Nungguin loper koran...
+                </div>
+                <p id="suggestion-output" class="mt-2 text-[#b08d57] font-bold"></p>
+            </div>
+
+            <!-- Projects -->
+            <div class="space-y-6">
+                <h2 class="marker-font text-4xl text-white chalk-text">HASIL MULUNG (PROJECTS)</h2>
+                <div class="cardboard-box p-6 hover:scale-105 transition-transform">
+                    <h4 class="font-bold underline">WEB KASIR (Bekas)</h4>
+                    <p class="text-sm mt-2">Bikin ginian biar bisa ngitung berapa penghasilan dari jualan kardus digital.</p>
+                </div>
+                <div class="cardboard-box p-6 hover:scale-105 transition-transform rotate-1">
+                    <h4 class="font-bold underline">TARIK KABEL GEDUNG</h4>
+                    <p class="text-sm mt-2">Pengalaman magang yang bikin otot kawat tulang besi. Narik kabel sampe ke atap-atap.</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- AI Chatbot -->
+    <section id="ai-assistant" class="max-w-4xl mx-auto mb-12 relative z-20">
+        <div class="cardboard-box p-6 shadow-[15px_15px_0px_#000]">
+            <div class="flex items-center gap-3 border-b-2 border-[#3d2b1f] mb-4 pb-2">
+                <span class="text-3xl">🗑️</span>
+                <div>
+                    <h3 class="marker-font text-xl">ASISTEN KOLONG JEMBATAN</h3>
+                    <p class="text-[10px] uppercase font-bold tracking-widest italic">Beroperasi dengan sisa-sisa tenaga & kopi sachet</p>
+                </div>
+            </div>
+            <div id="chat-history" class="h-64 overflow-y-auto text-sm space-y-3 mb-4 pr-2 bg-black/5 p-4 border border-[#3d2b1f]/20">
+                <div class="italic text-gray-700">"Punya receh? Kalo gak punya, tanya-tanya soal Faqih aja sini... Gue tau rahasia servernya."</div>
+            </div>
+            <div class="flex flex-col md:flex-row gap-2">
+                <input type="text" id="chat-input" placeholder="Tanya sesuatu ke si gembel bijak..." class="flex-grow bg-white/30 border-2 border-[#3d2b1f] p-3 text-sm focus:outline-none placeholder-[#3d2b1f]/50">
+                <button id="btn-chat" class="bg-[#3d2b1f] text-white px-8 py-3 font-bold uppercase hover:bg-black transition shadow-[4px_4px_0px_#000]">Tanya</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="max-w-4xl mx-auto text-center py-10 relative z-20">
+        <div class="cardboard-box p-6 mb-6 inline-block transform -rotate-1">
+            <h4 class="marker-font text-xl mb-4 underline">HUBUNGI JURAGAN KARDUS:</h4>
+            <div class="flex flex-col md:flex-row gap-6 justify-center items-center font-bold">
+                <a href="https://instagram.com/faqih_mmtzky" target="_blank" class="contact-link flex items-center gap-2">
+                    <span>📸 IG:</span> @faqih_mmtzky
+                </a>
+                <a href="https://wa.me/6287858152530" target="_blank" class="contact-link flex items-center gap-2">
+                    <span>💬 WA:</span> 087858152530
+                </a>
+            </div>
+            <div class="tape-effect mt-4 text-[10px]">TANGAN DI ATAS LEBIH BAIK, TAPI CHAT DULU AJA</div>
+        </div>
+        <p class="text-[10px] opacity-60 mt-4">Dibuat dari tumpukan kode bekas & Gemini API. © 2026 M. Faqih</p>
+    </footer>
+    <script>
+        const apiKey = ""; 
+
+        async function fetchGemini(prompt, systemPrompt = "") {
+            const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
+            const payload = {
+                contents: [{ parts: [{ text: prompt }] }],
+                systemInstruction: { parts: [{ text: systemPrompt }] }
+            };
+
+            for (let i = 0; i < 5; i++) {
+                try {
+                    const response = await fetch(url, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+                    if (!response.ok) throw new Error('API failed');
+                    const result = await response.json();
+                    return result.candidates?.[0]?.content?.parts?.[0]?.text;
+                } catch (e) {
+                    await new Promise(res => setTimeout(res, Math.pow(2, i) * 1000));
+                }
+            }
+            return "Duh, sinyal lagi bapuk di kolong jembatan...";
+        }
+
+        // Idea Generator
+        document.getElementById('btn-generate-idea').addEventListener('click', async () => {
+            const output = document.getElementById('suggestion-output');
+            output.innerText = "Lagi ngubek-ngubek tempat sampah...";
+
+            const prompt = "Berikan satu judul blog santai & gembel tentang dunia networking (Cisco/Mikrotik) untuk anak SMK.";
+            const systemPrompt = "Kamu adalah gelandangan intelektual. Gunakan bahasa gaul pinggiran jalan tapi tetap cerdas.";
+            
+            const suggestion = await fetchGemini(prompt, systemPrompt);
+            output.innerText = "Ketemu nih: " + suggestion;
+        });
+
+        // Chatbot
+        const chatHistory = document.getElementById('chat-history');
+        const chatInput = document.getElementById('chat-input');
+        const btnChat = document.getElementById('btn-chat');
+
+        async function handleChat() {
+            const userText = chatInput.value.trim();
+            if (!userText) return;
+
+            chatHistory.innerHTML += `<div class="text-right"><span class="font-bold text-[#b08d57]">LU:</span> <span class="bg-[#b08d57]/10 p-1 rounded">${userText}</span></div>`;
+            chatInput.value = '';
+            chatHistory.scrollTop = chatHistory.scrollHeight;
+
+            const systemPrompt = `Kamu adalah asisten Faqih yang berperan sebagai 'Gelandangan IT Bijak'. 
+            Bahasa kamu sangat santai, pake 'gue-elo', sering pake istilah jalanan (misal: nongkrong, laper, receh, kabel bekas).
+            Tapi kamu tahu kalau Faqih itu jago di Cisco, Mikrotik, dan Debian.
+            Sifatmu: santai, agak sarkas tapi baik hati, dan selalu membela Faqih.`;
+
+            const aiResponse = await fetchGemini(userText, systemPrompt);
+            
+            chatHistory.innerHTML += `<div class="text-left mt-2"><span class="font-bold text-[#3d2b1f]">SI GEMBEL:</span> <div class="bg-black/5 p-2 border-l-4 border-[#3d2b1f] mt-1">${aiResponse}</div></div>`;
+            chatHistory.scrollTop = chatHistory.scrollHeight;
+        }
+
+        btnChat.addEventListener('click', handleChat);
+        chatInput.addEventListener('keypress', (e) => { if (e.key === 'Enter') handleChat(); });
+    </script>
+</body>
+</html>
